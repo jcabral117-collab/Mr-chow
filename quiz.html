@@ -348,7 +348,6 @@
   </div>
   <div class="options-container" id="optionsContainer"></div>
   <div class="presenter-comment" id="presenterComment" style="margin: 0 16px 16px;">
-    <span class="presenter-name">Luísa 🎤</span><br>
     <span id="commentText"></span>
   </div>
   <button class="next-btn" id="nextBtn" onclick="nextQuestion()" style="margin: 0 16px 30px;">
@@ -458,14 +457,14 @@ function showQuestion() {
   // Question text
   document.getElementById('qText').textContent = q.question_text;
 
-  // Options
+  // Options — shuffle order
   const container = document.getElementById('optionsContainer');
   const letters = ['A', 'B', 'C'];
-  const options = [
+  const options = shuffle([
     { key: 'a', text: q.option_a },
     { key: 'b', text: q.option_b },
     { key: 'c', text: q.option_c }
-  ];
+  ]);
 
   container.innerHTML = options.map((opt, i) =>
     '<button class="option-btn" data-key="' + opt.key + '" onclick="selectAnswer(this, \'' + opt.key + '\')">' +
