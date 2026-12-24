@@ -496,7 +496,7 @@ function showToast(msg, isError = false) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.className = 'toast show' + (isError ? ' error' : '');
-  setTimeout(() => t.className = 'toast', 3000);
+  setTimeout(() => t.className = 'toast', 6000);
 }
 
 function extractQuestion(blockId, type) {
@@ -585,7 +585,7 @@ async function submitAll() {
     if (!res.ok) {
       const errText = await res.text();
       console.error('Supabase error:', res.status, errText);
-      showToast('Erro ao enviar. Tenta outra vez.', true);
+      showToast('Erro ' + res.status + ': ' + errText.substring(0, 100), true);
       btn.disabled = false;
       btn.textContent = 'Enviar perguntas 🎄';
       return;
@@ -596,7 +596,7 @@ async function submitAll() {
     document.querySelector('.hero .instructions').innerHTML = '✅ Perguntas enviadas com sucesso!';
   } catch (e) {
     console.error('Network error:', e);
-    showToast('Erro de rede. Verifica a ligação.', true);
+    showToast('Erro: ' + e.message, true);
     btn.disabled = false;
     btn.textContent = 'Enviar perguntas 🎄';
   }
