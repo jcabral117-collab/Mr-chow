@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mig@s 4EVA — Quiz Natal '26</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pink: #e91e8c;
+    --pink-light: #f472b6;
+    --pink-dark: #be185d;
+    --hot-pink: #ff1493;
+    --bg: #fdf2f8;
+    --card: #ffffff;
+    --text: #1f1f1f;
+    --text-light: #6b7280;
+    --gold: #d4a017;
+    --blue: #3b5fdb;
+    --radius: 16px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  .hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .hero img.hero-photo {
+    width: 100%;
+    display: block;
+  }
+
+  .hero .hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px 20px 30px;
+    background: linear-gradient(to top, rgba(190,24,93,0.95) 0%, rgba(190,24,93,0.7) 60%, transparent 100%);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6em;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    margin-bottom: 2px;
+  }
+
+  .hero .subtitle {
+    font-size: 0.95em;
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .hero .instructions {
+    margin-top: 16px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 14px 18px;
+    color: white;
+    font-size: 0.9em;
+    line-height: 1.5;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+  }
+
+  .container {
+    max-width: 540px;
+    margin: -30px auto 0;
+    padding: 0 16px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    border: 1px solid rgba(233,30,140,0.08);
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15em;
+    color: var(--pink-dark);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-desc {
+    font-size: 0.82em;
+    color: var(--text-light);
+    margin-bottom: 16px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.82em;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    font-size: 1em;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  input[type="text"]:focus, textarea:focus {
+    border-color: var(--pink-light);
+  }
+
+  textarea {
+    resize: none;
+    height: 56px;
+  }
+
+  .field { margin-bottom: 14px; }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .option-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .option-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85em;
+    flex-shrink: 0;
+    background: #f3f4f6;
+    color: var(--text-light);
+  }
+
+  .option-row input[type="text"] {
+    flex: 1;
+  }
+
+  .correct-select {
+    margin-top: 4px;
+  }
+
+  .correct-label {
+    font-size: 0.8em;
+    color: var(--text-light);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .correct-options {
+    display: flex;
+    gap: 8px;
+  }
+
+  .correct-btn {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    background: white;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-light);
+  }
+
+  .correct-btn.selected {
+    border-color: #10b981;
+    background: #ecfdf5;
+    color: #059669;
+  }
+
+  .correct-btn:active {
+    transform: scale(0.97);
+  }
+
+  .question-block {
+    padding: 16px;
+    background: #fdf2f8;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(233,30,140,0.1);
+  }
+
+  .question-block.about-others {
+    background: #eff6ff;
+    border-color: rgba(59,95,219,0.1);
+  }
+
+  .q-number {
+    font-size: 0.75em;
+    font-weight: 700;
+    color: var(--pink);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .question-block.about-others .q-number {
+    color: var(--blue);
+  }
+
+  .submit-btn {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(135deg, var(--hot-pink), var(--pink-dark));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.1em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(233,30,140,0.3);
+    letter-spacing: 0.5px;
+  }
+
+  .submit-btn:active {
+    transform: scale(0.98);
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #059669;
+    color: white;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.95em;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    transition: bottom 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 100;
+    text-align: center;
+    max-width: 90vw;
+  }
+
+  .toast.show { bottom: 30px; }
+  .toast.error { background: #dc2626; }
+
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .success-screen .emoji { font-size: 80px; margin-bottom: 20px; }
+  .success-screen h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8em;
+    color: var(--pink-dark);
+    margin-bottom: 10px;
+  }
+  .success-screen p {
+    color: var(--text-light);
+    font-size: 1em;
+    line-height: 1.6;
+  }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #e5e7eb, transparent);
+    margin: 20px 0;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-light);
+    font-size: 0.8em;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <img class="hero-photo" src="./quiz-hero.jpg" alt="Mig@s 4EVA">
+  <div class="hero-overlay">
+    <h1>Quizz Mr. Chow</h1>
+    <div class="subtitle">Será que somos mesmo Mig@s 4EVA? 🎅</div>
+    <div class="instructions">
+      💖 Faz <strong>3 perguntas sobre ti</strong> e <strong>2 sobre pessoas Mr. Chow</strong> 😈<br>
+      Marca a resposta certa — só o DJ a vê!
+    </div>
+  </div>
+</div>
+
+<div class="container" id="formContainer">
+
+  <!-- Nome -->
+  <div class="card">
+    <div class="card-title">👤 O teu nome</div>
+    <div class="card-desc">Como te conhecem no grupo</div>
+    <div class="field">
+      <input type="text" id="submitterName" placeholder="Ex: Tomás, Mariana...">
+    </div>
+  </div>
+
+  <!-- 3 perguntas sobre ti -->
+  <div class="card">
+    <div class="card-title">💖 Sobre ti</div>
+    <div class="card-desc">3 perguntas que só tu sabes a resposta</div>
+
+    <div class="question-block" id="q1">
+      <div class="q-number">Pergunta 1</div>
+      <div class="field">
+        <label>A pergunta</label>
+        <textarea placeholder="Ex: Com quantos anos aprendi a andar de bicicleta?"></textarea>
+      </div>
+      <div class="options-grid">
+        <div class="option-row"><div class="option-letter">A</div><input type="text" placeholder="Opção A"></div>
+        <div class="option-row"><div class="option-letter">B</div><input type="text" placeholder="Opção B"></div>
+        <div class="option-row"><div class="option-letter">C</div><input type="text" placeholder="Opção C"></div>
+      </div>
+      <div class="correct-select">
+        <div class="correct-label">✅ Resposta certa:</div>
+        <div class="correct-options">
+          <button class="correct-btn" data-val="a" onclick="selectCorrect(this)">A</button>
+          <button class="correct-btn" data-val="b" onclick="selectCorrect(this)">B</button>
+          <button class="correct-btn" data-val="c" onclick="selectCorrect(this)">C</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block" id="q2">
+      <div class="q-number">Pergunta 2</div>
+      <div class="field">
+        <label>A pergunta</label>
+        <textarea placeholder="Ex: Qual foi o meu primeiro concerto?"></textarea>
+      </div>
+      <div class="options-grid">
+        <div class="option-row"><div class="option-letter">A</div><input type="text" placeholder="Opção A"></div>
+        <div class="option-row"><div class="option-letter">B</div><input type="text" placeholder="Opção B"></div>
+        <div class="option-row"><div class="option-letter">C</div><input type="text" placeholder="Opção C"></div>
+      </div>
+      <div class="correct-select">
+        <div class="correct-label">✅ Resposta certa:</div>
+        <div class="correct-options">
+          <button class="correct-btn" data-val="a" onclick="selectCorrect(this)">A</button>
+          <button class="correct-btn" data-val="b" onclick="selectCorrect(this)">B</button>
+          <button class="correct-btn" data-val="c" onclick="selectCorrect(this)">C</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block" id="q3">
+      <div class="q-number">Pergunta 3</div>
+      <div class="field">
+        <label>A pergunta</label>
+        <textarea placeholder="Ex: Qual é a minha comida de conforto?"></textarea>
+      </div>
+      <div class="options-grid">
+        <div class="option-row"><div class="option-letter">A</div><input type="text" placeholder="Opção A"></div>
+        <div class="option-row"><div class="option-letter">B</div><input type="text" placeholder="Opção B"></div>
+        <div class="option-row"><div class="option-letter">C</div><input type="text" placeholder="Opção C"></div>
+      </div>
+      <div class="correct-select">
+        <div class="correct-label">✅ Resposta certa:</div>
+        <div class="correct-options">
+          <button class="correct-btn" data-val="a" onclick="selectCorrect(this)">A</button>
+          <button class="correct-btn" data-val="b" onclick="selectCorrect(this)">B</button>
+          <button class="correct-btn" data-val="c" onclick="selectCorrect(this)">C</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 perguntas sobre outros -->
+  <div class="card">
+    <div class="card-title">😈 Sobre Mr. Chow</div>
+    <div class="card-desc">2 perguntas sobre outras pessoas do grupo</div>
+
+    <div class="question-block about-others" id="q4">
+      <div class="q-number">Pergunta 4</div>
+      <div class="field">
+        <label>Sobre quem?</label>
+        <input type="text" placeholder="Nome da pessoa">
+      </div>
+      <div class="field">
+        <label>A pergunta</label>
+        <textarea placeholder="Ex: Com quantos anos o Tomás aprendeu a dizer puta?"></textarea>
+      </div>
+      <div class="options-grid">
+        <div class="option-row"><div class="option-letter">A</div><input type="text" placeholder="Opção A"></div>
+        <div class="option-row"><div class="option-letter">B</div><input type="text" placeholder="Opção B"></div>
+        <div class="option-row"><div class="option-letter">C</div><input type="text" placeholder="Opção C"></div>
+      </div>
+      <div class="correct-select">
+        <div class="correct-label">✅ Resposta certa:</div>
+        <div class="correct-options">
+          <button class="correct-btn" data-val="a" onclick="selectCorrect(this)">A</button>
+          <button class="correct-btn" data-val="b" onclick="selectCorrect(this)">B</button>
+          <button class="correct-btn" data-val="c" onclick="selectCorrect(this)">C</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="question-block about-others" id="q5">
+      <div class="q-number">Pergunta 5</div>
+      <div class="field">
+        <label>Sobre quem?</label>
+        <input type="text" placeholder="Nome da pessoa">
+      </div>
+      <div class="field">
+        <label>A pergunta</label>
+        <textarea placeholder="Ex: Qual é o maior medo da Sofia?"></textarea>
+      </div>
+      <div class="options-grid">
+        <div class="option-row"><div class="option-letter">A</div><input type="text" placeholder="Opção A"></div>
+        <div class="option-row"><div class="option-letter">B</div><input type="text" placeholder="Opção B"></div>
+        <div class="option-row"><div class="option-letter">C</div><input type="text" placeholder="Opção C"></div>
+      </div>
+      <div class="correct-select">
+        <div class="correct-label">✅ Resposta certa:</div>
+        <div class="correct-options">
+          <button class="correct-btn" data-val="a" onclick="selectCorrect(this)">A</button>
+          <button class="correct-btn" data-val="b" onclick="selectCorrect(this)">B</button>
+          <button class="correct-btn" data-val="c" onclick="selectCorrect(this)">C</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="submit-btn" onclick="submitAll()">Enviar perguntas 🎄</button>
+
+  <div class="footer">Mig@s 4EVA · Natal Edition '26 · Mr. Chow</div>
+</div>
+
+<div class="success-screen" id="successScreen">
+  <div class="emoji">🎉</div>
+  <h2>Enviado!</h2>
+  <p>As tuas perguntas foram guardadas.<br>Prepara-te para o quiz no jantar! 🎄✨</p>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SB_URL = 'https://xjhwfakpockntxelklyy.supabase.co/rest/v1/questions';
+const SB_KEY = 'sb_publishable_qrlJFc9srECCCTBqYh4oYg_0VynEB1y';
+
+function selectCorrect(btn) {
+  const siblings = btn.parentElement.querySelectorAll('.correct-btn');
+  siblings.forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError ? ' error' : '');
+  setTimeout(() => t.className = 'toast', 3000);
+}
+
+function extractQuestion(blockId, type) {
+  const block = document.getElementById(blockId);
+  const inputs = block.querySelectorAll('input[type="text"]');
+  const textarea = block.querySelector('textarea');
+  const selectedBtn = block.querySelector('.correct-btn.selected');
+
+  let subjectName = null;
+  let optionInputs;
+
+  if (type === 'about_others') {
+    subjectName = inputs[0].value.trim();
+    optionInputs = [inputs[1], inputs[2], inputs[3]];
+  } else {
+    optionInputs = [inputs[0], inputs[1], inputs[2]];
+  }
+
+  const questionText = textarea.value.trim();
+  const optA = optionInputs[0].value.trim();
+  const optB = optionInputs[1].value.trim();
+  const optC = optionInputs[2].value.trim();
+  const correct = selectedBtn ? selectedBtn.dataset.val : null;
+
+  if (!questionText) return { error: 'Falta a pergunta' };
+  if (!optA || !optB || !optC) return { error: 'Faltam opções' };
+  if (!correct) return { error: 'Marca a resposta certa' };
+  if (type === 'about_others' && !subjectName) return { error: 'Falta o nome da pessoa' };
+
+  return {
+    question_type: type,
+    question_text: questionText,
+    option_a: optA,
+    option_b: optB,
+    option_c: optC,
+    correct_option: correct,
+    subject_name: subjectName
+  };
+}
+
+async function submitAll() {
+  const name = document.getElementById('submitterName').value.trim();
+  if (!name) {
+    showToast('Escreve o teu nome!', true);
+    return;
+  }
+
+  const questions = [];
+  const selfIds = ['q1', 'q2', 'q3'];
+  const othersIds = ['q4', 'q5'];
+
+  for (const id of selfIds) {
+    const q = extractQuestion(id, 'about_self');
+    if (q.error) {
+      showToast('Pergunta ' + id.replace('q','') + ': ' + q.error, true);
+      return;
+    }
+    questions.push({ ...q, submitter_name: name });
+  }
+
+  for (const id of othersIds) {
+    const q = extractQuestion(id, 'about_others');
+    if (q.error) {
+      showToast('Pergunta ' + id.replace('q','') + ': ' + q.error, true);
+      return;
+    }
+    questions.push({ ...q, submitter_name: name });
+  }
+
+  const btn = document.querySelector('.submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'A enviar...';
+
+  try {
+    const res = await fetch(SB_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(questions)
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      console.error('Supabase error:', res.status, errText);
+      showToast('Erro ao enviar. Tenta outra vez.', true);
+      btn.disabled = false;
+      btn.textContent = 'Enviar perguntas 🎄';
+      return;
+    }
+
+    document.getElementById('formContainer').style.display = 'none';
+    document.getElementById('successScreen').style.display = 'block';
+    document.querySelector('.hero .instructions').innerHTML = '✅ Perguntas enviadas com sucesso!';
+  } catch (e) {
+    console.error('Network error:', e);
+    showToast('Erro de rede. Verifica a ligação.', true);
+    btn.disabled = false;
+    btn.textContent = 'Enviar perguntas 🎄';
+  }
+}
+</script>
+</body>
+</html>
