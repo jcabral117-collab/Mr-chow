@@ -448,10 +448,10 @@ function showQuestion() {
   document.getElementById('qCounter').textContent =
     'Pergunta ' + (currentQ + 1) + ' de ' + questions.length;
 
-  // Submitter
+  // Submitter — só mostra sobre quem é, sem revelar quem fez a pergunta
   const sub = q.question_type === 'about_self'
     ? 'Sobre ' + q.submitter_name
-    : 'Sobre ' + (q.subject_name || '???') + ' (por ' + q.submitter_name + ')';
+    : 'Sobre ' + (q.subject_name || '???');
   document.getElementById('qSubmitter').textContent = sub;
 
   // Question text
